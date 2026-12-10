@@ -73,6 +73,6 @@ public final class FreeCameraState {
 
     /** Add pitch delta and clamp to valid range. */
     public static void addPitch(float delta) {
-        pitch = Mth.clamp(pitch + delta, -90f, 90f);
+        pitch = Math.clamp(pitch + delta, -90f, 90f);
     }
 }

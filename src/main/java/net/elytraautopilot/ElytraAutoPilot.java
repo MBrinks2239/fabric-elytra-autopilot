@@ -87,9 +87,9 @@ public class ElytraAutoPilot implements ClientModInitializer {
         }
 
         KeyBindings.init();
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MODID, "hud"), (context, tickCounter) -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MODID, "hud"), context -> {
             ElytraAutoPilot.this.onScreenTick();
-            HudRenderer.drawHud(context, tickCounter);
+            HudRenderer.drawHud(context, context.deltaTracker());
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(e -> this.onClientTick());

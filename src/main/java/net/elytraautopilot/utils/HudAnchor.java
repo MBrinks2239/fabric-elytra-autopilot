@@ -1,7 +1,5 @@
 package net.elytraautopilot.utils;
 
-import net.minecraft.util.Mth;
-
 /**
  * Which screen edge the HUD is attached to on one axis. The configured X/Y is
  * the distance from that edge, so the HUD stays in the same corner when the
@@ -20,7 +18,7 @@ public enum HudAnchor {
             case CENTER -> (screenSize - size) / 2 + offset;
             case END -> screenSize - size - offset;
         };
-        return Mth.clamp(pos, 0, Math.max(0, screenSize - size));
+        return Math.clamp(pos, 0, Math.max(0, screenSize - size));
     }
 
     /**

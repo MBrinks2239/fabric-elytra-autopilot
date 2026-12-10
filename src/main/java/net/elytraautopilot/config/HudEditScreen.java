@@ -15,7 +15,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 /**
  * Lets the player drag a preview of the flight HUD to where they want it. The
@@ -126,8 +125,8 @@ public class HudEditScreen extends Screen {
         int w = boxWidth();
         int h = boxHeight();
         // Keep the whole box, including its padding, on screen
-        x = Mth.clamp(x, PADDING, Math.max(PADDING, width - w - PADDING));
-        y = Mth.clamp(y, PADDING, Math.max(PADDING, height - h - PADDING));
+        x = Math.clamp(x, PADDING, Math.max(PADDING, width - w - PADDING));
+        y = Math.clamp(y, PADDING, Math.max(PADDING, height - h - PADDING));
         anchorX = HudAnchor.nearest(x, w, width, 1);
         anchorY = HudAnchor.nearest(y, h, height, 1);
         offsetX = anchorX.toOffset(x, w, width);
@@ -207,9 +206,9 @@ public class HudEditScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         if (minecraft.level == null) {
-            super.extractBackground(graphics, mouseX, mouseY, a);
+            super.extractBackground(graphics);
         } else {
             // Keep the world visible so the HUD can be placed relative to
             // what's on screen
@@ -218,14 +217,14 @@ public class HudEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int x = boxX();
         int y = boxY();
         int x0 = x - PADDING;
         int y0 = y - PADDING;
         int w = boxWidth() + PADDING * 2;
         int h = boxHeight() + PADDING * 2;
-        boolean highlighted = dragging || isOverBox(mouseX, mouseY);
+        boolean highlighted = dragging || isOverBox(graphics.mouseX(), graphics.mouseY());
         graphics.fill(x0, y0, x0 + w, y0 + h, highlighted ? 0x80FFFFFF : 0x60000000);
         graphics.outline(x0, y0, w, h, highlighted ? 0xFFFFFF55 : 0xFFFFFFFF);
         int textX = anchorX.align(x, boxWidth(), HudRenderer.scaled(textWidth(), scale));
@@ -238,7 +237,7 @@ public class HudEditScreen extends Screen {
             graphics.centeredText(font, Component.translatable("config.elytraautopilot.hudEditor.anchor",
                     anchorName(anchorY, true), anchorName(anchorX, false), offsetX, offsetY), width / 2, height / 2 + 4,
                     0xFFAAAAAA);
-            super.extractRenderState(graphics, mouseX, mouseY, a);
+            super.extractRenderState(graphics);
         }
     }
 

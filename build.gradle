@@ -48,6 +48,8 @@ dependencies {
     compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
 
     compileOnly "maven.modrinth:xaeros-minimap:${project.xaeros_minimap_version}"
+
+    compileOnly "org.jspecify:jspecify:1.0.1"
 }
 
 
